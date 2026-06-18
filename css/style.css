@@ -1,0 +1,192 @@
+/* =====================================================
+   LEAF YOUR MARK — GLOBAL STYLES
+   Dùng chung cho homepage và toàn bộ subpage
+   ===================================================== */
+
+/* ---- Fonts ----
+   "Sego" là font hiển thị (display) cho tiêu đề — không có trên Google Fonts,
+   bạn cần tự tải file font (vd: từ exfont.com / freefontdl.com, kiểm tra license
+   trước khi dùng) và đặt vào assets/fonts/, sau đó bật khối @font-face dưới đây.
+   Trong lúc chưa có file font, trang sẽ dùng "Playfair Display" làm fallback
+   tạm thời (trông gần giống) để bạn xem trước bố cục.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Sego';
+  src: url('../assets/fonts/SEGO.otf') format('opentype'),
+       url('../assets/fonts/SEGO.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+:root{
+  /* ---- Homepage palette (từ color palette bạn gửi) ---- */
+  --eaef9d: #EAEF9D;
+  --c1d95c: #C1D95C;
+  --80b155: #80B155;
+  --498428: #498428;
+  --336a29: #336A29;
+
+  --color-bg: var(--eaef9d);       /* nền homepage: chanh nhạt */
+  --color-text: var(--336a29);     /* chữ: xanh đậm nhất */
+  --color-line: var(--498428);     /* line nét đứt: xanh đậm 2 */
+  --color-accent: var(--80b155);   /* accent / hover / icon lá */
+  --color-accent-2: var(--c1d95c); /* accent phụ */
+
+  /* ---- Typography ---- */
+  --font-display: 'Sego', 'Playfair Display', Georgia, serif;
+  --font-body: 'Raleway', sans-serif;
+
+  /* ---- Layout ---- */
+  --container: 1100px;
+  --radius-pill: 999px;
+  --radius-md: 16px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  background: var(--page-bg, var(--color-bg));
+  color: var(--page-text, var(--color-text));
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+h1,h2,h3{
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 .4em;
+  letter-spacing: .2px;
+}
+:focus-visible{
+  outline: 3px solid var(--page-accent, var(--color-accent));
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   NAVIGATION — chung cho 10 trang
+   ===================================================== */
+.site-nav{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.site-nav .container{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.site-nav .brand{
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--page-text, var(--color-text));
+  flex-shrink: 0;
+}
+.nav-toggle{
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.nav-toggle span{
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--page-text, var(--color-text));
+  margin: 5px 0;
+  border-radius: 2px;
+}
+.nav-links{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+}
+.nav-links a{
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: .88rem;
+  font-weight: 500;
+  letter-spacing: .2px;
+  color: var(--page-text, var(--color-text));
+  transition: background .25s ease, color .25s ease;
+}
+.nav-links a:hover{
+  background: rgba(0,0,0,.06);
+}
+.nav-links a.active{
+  background: var(--page-accent, var(--color-accent));
+  color: #fff;
+}
+
+@media (max-width: 860px){
+  .nav-toggle{ display: block; }
+  .nav-links{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--page-bg, var(--color-bg));
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 8px 24px 18px;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    display: none;
+  }
+  .nav-links.open{ display: flex; }
+  .nav-links a{ width: 100%; }
+}
+
+@media (max-width: 540px){
+  .container{
+    padding: 0 16px;
+  }
+  .site-nav .container{
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .nav-links{
+    padding: 8px 18px 16px;
+  }
+  .nav-links a{
+    padding: 10px 14px;
+  }
+}
+
+/* =====================================================
+   FOOTER — chung cho 10 trang
+   ===================================================== */
+.site-footer{
+  text-align: center;
+  padding: 36px 24px 48px;
+  font-size: .85rem;
+  opacity: .7;
+}
+
+/* Decorative leaf SVG — dùng inline qua <svg class="leaf-icon">, tô màu bằng currentColor */
+.leaf-icon{ color: var(--page-accent, var(--color-accent)); }

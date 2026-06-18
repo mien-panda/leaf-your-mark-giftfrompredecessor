@@ -1,0 +1,175 @@
+/* =====================================================
+   SUBPAGE SHARED STYLES
+   Mỗi subpage chỉ định nghĩa các biến --accent / --accent-dark /
+   --accent-light / --accent-lighter / --page-bg / --page-text /
+   --page-accent riêng trong 1 khối <style> nhỏ ở <head>, phần
+   layout/markup dùng chung file CSS này.
+   ===================================================== */
+
+/* ---- Hero / RollCall ---- */
+.sub-hero{
+  padding: 72px 24px 64px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-lighter));
+}
+.sub-hero .rollcall-eyebrow{
+  font-size: .8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: .7;
+  margin-bottom: 18px;
+}
+.sub-hero .rollcall-line1{
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: .2em;
+}
+.sub-hero .rollcall-line2{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  opacity: .85;
+}
+
+/* ---- Sharing about Team Leader experience ---- */
+.sharing-section{
+  padding: 64px 24px;
+}
+.sharing-section > h2{
+  text-align: center;
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  margin-bottom: 48px;
+}
+.sharing-list{
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 940px;
+  margin: 0 auto;
+}
+.sharing-item{
+  display: flex;
+  align-items: flex-start;   /* đổi từ center → flex-start để ảnh nằm trên cùng */
+  gap: 36px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+.sharing-item:nth-child(even){
+  flex-direction: row-reverse;
+}
+.sharing-item .sharing-image{
+  flex: 0 0 38%;
+  aspect-ratio: 1/1;   /* đổi từ 4/3 → 1/1 cho ảnh vuông */
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--accent-lighter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-dark);
+  font-size: .85rem;
+  text-align: center;
+}
+.sharing-item .sharing-image img{ width: 100%; height: 100%; object-fit: cover; }
+.sharing-item .sharing-text{
+  flex: 1;
+  font-size: .98rem;
+  line-height: 1.7;
+}
+.sharing-item .sharing-text strong{
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--accent-dark);
+}
+
+@media (max-width: 700px){
+  .sharing-item, .sharing-item:nth-child(even){
+    flex-direction: column;
+  }
+  .sharing-item .sharing-image{ flex: 0 0 auto; width: 100%; }
+}
+
+/* ---- Ting ting! Messages from predecessors ---- */
+.messages-section{
+  padding: 16px 24px 80px;
+  text-align: center;
+}
+.messages-section h2{
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  margin-bottom: 8px;
+}
+.messages-section .messages-bell{
+  display: inline-block;
+  margin-right: 8px;
+}
+.messages-section .messages-hint{
+  font-size: .9rem;
+  opacity: .7;
+  margin-bottom: 40px;
+}
+.cards-row{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.flip-card{
+  width: 280px;     /* tăng từ 200px */
+  height: 400px;    /* tăng từ 240px */
+  perspective: 1200px;
+  cursor: pointer;
+}
+.flip-card-inner{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .6s cubic-bezier(.4,.2,.2,1);
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.flip-card-front{
+  background: var(--accent-lighter);
+  border: 1.5px solid var(--accent-light);
+}
+.flip-card-front svg{
+  width: 46px;
+  height: 46px;
+  color: var(--accent);
+}
+.flip-card-back{
+  background: var(--accent-light);
+  transform: rotateY(180deg);
+  font-size: .78rem;   /* giảm từ .85rem để chữ vừa khít hơn */
+  line-height: 1.55;
+  color: var(--accent-dark);
+  overflow-y: auto;
+  text-align: left;
+}
+.flip-card-back p{ margin: 0; }
+.flip-card:focus-visible .flip-card-inner{
+  outline: 3px solid var(--accent-dark);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 500px){
+  .flip-card{ width: 58vw; height: 70vw; max-height: 340px; }
+}
